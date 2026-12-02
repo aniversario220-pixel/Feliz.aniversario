@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz 11 Anos, João Augusto! 🤟🎂</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (divertida e amigável) & Plus Jakarta Sans (leitura limpa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka"', 'cursive', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            royal: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#0a1f44',
+              950: '#040b1a',
+            },
+            cyanpop: '#38bdf8',
+            goldparty: '#facc15',
+          },
+          animation: {
+            'float-slow': 'floatSlow 5s ease-in-out infinite',
+            'float-fast': 'floatSlow 3.2s ease-in-out infinite',
+            'wiggle-hand': 'wiggleHand 2.2s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2.5s infinite',
+            'marquee-ltr': 'marqueeLTR 34s linear infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-14px) rotate(2deg)' },
+            },
+            wiggleHand: {
+              '0%, 100%': { transform: 'rotate(-8deg) scale(1)' },
+              '50%': { transform: 'rotate(10deg) scale(1.07)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(56, 189, 248, 0.45)' },
+              '50%': { boxShadow: '0 0 28px 8px rgba(56, 189, 248, 0.25)' },
+            },
+            marqueeLTR: {
+              '0%': { transform: 'translateX(-50%)' },
+              '100%': { transform: 'translateX(0%)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #040B1A !important;
+      background-image: radial-gradient(circle at top center, #0A1F44 0%, #081633 48%, #040B1A 100%) !important;
+      color: #FFFFFF !important;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Padrão geométrico sutil estilo arena/festa azul escuro */
+    .bg-party-grid {
+      background-color: #040B1A;
+      background-image:
+        radial-gradient(rgba(56, 189, 248, 0.16) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(250, 204, 21, 0.1) 1.5px, transparent 1.5px),
+        linear-gradient(180deg, #0A1F44 0%, #081633 50%, #040B1A 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      background-position: 0 0, 18px 18px, 0 0;
+    }
+
+    /* Cartão de vidro azul marinho profundo com alto contraste */
+    .glass-blue {
+      background: rgba(10, 25, 58, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 18px 40px -12px rgba(2, 6, 23, 0.85);
+    }
+
+    /* Revelação suave na rolagem */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(36px) scale(0.97);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Esteira horizontal da esquerda para a direita */
+    .marquee-wrapper:hover .marquee-track,
+    .marquee-track.paused {
+      animation-play-state: paused;
+    }
+
+    /* Chama da vela animada */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+      33% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 0.95; }
+      66% { transform: scale(0.95, 1.07) rotate(-1deg); opacity: 1; }
+    }
+    .candle-flame {
+      transform-origin: bottom center;
+      animation: flicker 0.55s infinite alternate;
+    }
+
+    /* Fumaça após apagar a vela */
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-38px) scale(1.8); }
+    }
+    .smoke-puff {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    /* Balões decorativos flutuantes */
+    .balloon-shape {
+      border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+    }
+  </style>
+</head>
+<body class="font-sans bg-party-grid text-white antialiased selection:bg-cyan-400 selection:text-royal-950">
+
+  <!-- PAINEL DE ENTRADA RÁPIDA: SOU O JOSÉ MIGUEL / SOU O JOÃO AUGUSTO -->
+  <div id="entry-gate-modal" class="fixed inset-0 z-50 bg-[#040B1A]/95 backdrop-blur-md p-4 flex items-center justify-center overflow-y-auto">
+    <div class="glass-blue rounded-[2rem] p-6 sm:p-8 max-w-lg w-full border-2 border-cyan-400/45 shadow-2xl my-auto">
+      <div class="text-center space-y-2 mb-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#040B1A] border border-amber-400/40 text-goldparty text-xs font-extrabold uppercase tracking-wider">
+          <span>🤟</span>
+          <span>Homenagem Especial • 11 Anos</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+          Quem está entrando na homenagem de <span class="text-cyan-300">João Augusto</span>? 🎂
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+          Escolha uma opção para entrar e conferir a homenagem completa!
+        </p>
+      </div>
+
+      <!-- 2 Botões Diretos de Identidade -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button
+          type="button"
+          onclick="entrarNaHomenagem('jose')"
+          class="group rounded-2xl p-5 bg-[#040B1A] hover:bg-amber-400/15 border-2 border-amber-400/45 hover:border-goldparty text-center transition active:scale-95 flex flex-col items-center gap-2"
+        >
+          <span class="text-4xl group-hover:scale-110 transition">🤟</span>
+          <span class="font-display font-bold text-lg text-goldparty">Sou o José Miguel</span>
+          <span class="text-xs text-slate-300 leading-tight">Primo • Sinais em Libras</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="entrarNaHomenagem('joao')"
+          class="group rounded-2xl p-5 bg-[#040B1A] hover:bg-cyan-400/15 border-2 border-cyan-400/45 hover:border-cyan-300 text-center transition active:scale-95 flex flex-col items-center gap-2"
+        >
+          <span class="text-4xl group-hover:scale-110 transition">🎂</span>
+          <span class="font-display font-bold text-lg text-cyan-300">Sou o João Augusto</span>
+          <span class="text-xs text-slate-300 leading-tight">Aniversariante • 11 Anos</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canvas de Confetes em Tela Cheia -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+  <!-- Barra Superior Flutuante com Indicador Visual em Libras -->
+  <header class="sticky top-3 z-30 px-3 sm:px-6 max-w-6xl mx-auto">
+    <nav class="glass-blue rounded-full px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-xl shadow-lg animate-wiggle-hand" title="Sinal de Carinho em Libras enviado por José Miguel">
+          🤟
+        </span>
+        <div>
+          <span class="font-display font-bold text-sm sm:text-base tracking-wide text-white block leading-tight">
+            JOÃO AUGUSTO • <span class="text-goldparty">11 ANOS</span>
+          </span>
+          <span id="header-welcome-sub" class="text-[11px] text-cyan-300 font-semibold block">
+            Homenagem de José Miguel em Libras 💙
+          </span>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-2 text-xs font-semibold">
+        <a href="#libras-guia" class="px-3.5 py-2 rounded-full hover:bg-blue-500/30 text-white transition">🤟 Sinais em Libras</a>
+        <a href="#momentos-verticais" class="px-3.5 py-2 rounded-full hover:bg-blue-500/30 text-white transition">📸 Nossas Memórias</a>
+        <a href="#galeria-desfile" class="px-3.5 py-2 rounded-full hover:bg-blue-500/30 text-white transition">➡️ Galeria</a>
+        <a href="#bolo-interativo" class="px-4 py-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-royal-950 font-bold shadow-md hover:brightness-110 transition">🎂 Apagar Velinha</a>
+      </div>
+
+      <button type="button" onclick="dispararConfetes(110)" class="px-3.5 py-2 rounded-full bg-goldparty text-royal-950 font-display font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition flex items-center gap-1.5">
+        <span>🎉</span>
+        <span>Festa!</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION: Boas-vindas com Mascote Sinalizando e Balões -->
+  <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 overflow-hidden">
+    <!-- Balões Flutuantes Decorativos -->
+    <div class="hidden sm:block absolute top-14 left-6 w-14 h-16 bg-gradient-to-b from-cyan-400 to-blue-700 balloon-shape opacity-85 animate-float-slow shadow-xl">
+      <div class="w-0.5 h-12 bg-cyan-200/50 mx-auto mt-16"></div>
+    </div>
+    <div class="hidden sm:block absolute top-28 right-8 w-12 h-14 bg-gradient-to-b from-amber-300 to-amber-500 balloon-shape opacity-90 animate-float-fast shadow-xl">
+      <div class="w-0.5 h-10 bg-amber-200/50 mx-auto mt-14"></div>
+    </div>
+    <div class="hidden lg:block absolute bottom-12 left-16 w-11 h-14 bg-gradient-to-b from-blue-500 to-indigo-800 balloon-shape opacity-80 animate-float-fast"></div>
+
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Texto Principal -->
+      <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B1D3F] border border-cyan-400/50 text-cyan-300 text-xs sm:text-sm font-bold tracking-wide shadow">
+          <span>🤟 DE JOSÉ MIGUEL PARA JOÃO AUGUSTO</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl font-bold leading-tight text-white">
+          Parabéns pelos seus
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-goldparty drop-shadow">
+            11 ANOS, JOÃO AUGUSTO! 🎂
+          </span>
+        </h1>
+
+        <p class="text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Hoje o dia é todo seu, primo! Eu, <strong class="text-cyan-300">José Miguel</strong>, preparei essa homenagem azul especial com sinais em <strong class="text-cyan-300">Libras</strong>, nossas melhores lembranças e um bolo interativo pra você soprar a velinha dos seus <strong class="text-goldparty">11 anos</strong>!
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+          <a href="#bolo-interativo" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-blue-500 to-blue-700 text-white font-display font-bold text-base shadow-lg shadow-blue-900/70 hover:scale-105 active:scale-95 transition flex items-center gap-2">
+            <span>🕯️</span>
+            <span>Assoprar a Velinha</span>
+          </a>
+          <a href="#momentos-verticais" class="px-6 py-3.5 rounded-2xl glass-blue hover:bg-blue-900/80 text-cyan-200 font-display font-bold text-base transition flex items-center gap-2">
+            <span>📸</span>
+            <span>Ver Nossas Memórias</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mascote Cartoon Interativo em Libras (SVG Animado) -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="relative glass-blue rounded-3xl p-6 w-full max-w-sm text-center animate-pulse-glow">
+          <!-- Balão de Fala Visual -->
+          <div id="mascot-speech" class="mb-3 px-4 py-2.5 rounded-2xl bg-[#040B1A] border border-cyan-400/50 text-white font-display font-bold text-sm sm:text-base shadow-md relative">
+            "🤟 Feliz 11 Anos, João Augusto! Do seu primo José Miguel!"
+            <div class="w-3.5 h-3.5 bg-[#040B1A] border-r border-b border-cyan-400/50 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>
+          </div>
+
+          <!-- Ilustração Vetorial do Guia Azul Sinalizando -->
+          <div class="w-48 h-48 mx-auto relative flex items-center justify-center">
+            <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-xl" aria-label="Mascote fazendo sinal de carinho e parabéns em Libras">
+              <circle cx="110" cy="110" r="95" fill="url(#auraGrad)" opacity="0.35" />
+              <defs>
+                <radialGradient id="auraGrad">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="shirtGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2563eb" />
+                  <stop offset="100%" stop-color="#06b6d4" />
+                </linearGradient>
+              </defs>
+
+              <path d="M55 195 C55 152, 165 152, 165 195 Z" fill="url(#shirtGrad)" />
+              <text x="110" y="184" text-anchor="middle" fill="#ffd166" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">11</text>
+
+              <circle cx="110" cy="96" r="42" fill="#ffedd5" />
+              <path d="M68 92 C66 56, 154 56, 152 92 C146 72, 125 68, 110 72 C92 68, 75 74, 68 92 Z" fill="#1e293b" />
+              <path d="M72 78 C75 52, 145 52, 148 78 Z" fill="#0284c7" />
+              <rect x="64" y="74" width="38" height="7" rx="3.5" fill="#ffd166" />
+
+              <circle cx="95" cy="96" r="5" fill="#0f172a" />
+              <circle cx="97" cy="94" r="1.8" fill="#ffffff" />
+              <circle cx="125" cy="96" r="5" fill="#0f172a" />
+              <circle cx="127" cy="94" r="1.8" fill="#ffffff" />
+
+              <path d="M87 87 Q95 82 103 87" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round" />
+              <path d="M117 87 Q125 82 133 87" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round" />
+
+              <path d="M96 112 Q110 126 124 112" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round" />
+
+              <g id="mascot-hand-right" class="origin-[165px_145px] animate-wiggle-hand">
+                <rect x="152" y="122" width="26" height="28" rx="10" fill="#ffedd5" stroke="#fbbf24" stroke-width="2" />
+                <rect x="139" y="128" width="16" height="8" rx="4" transform="rotate(-25 139 128)" fill="#ffedd5" stroke="#fbbf24" stroke-width="1.5" />
+                <rect x="154" y="100" width="7" height="25" rx="3.5" fill="#ffedd5" stroke="#fbbf24" stroke-width="1.5" />
+                <rect x="162" y="117" width="6" height="12" rx="3" fill="#fed7aa" />
+                <rect x="168" y="117" width="6" height="12" rx="3" fill="#fed7aa" />
+                <rect x="174" y="103" width="6.5" height="23" rx="3.2" fill="#ffedd5" stroke="#fbbf24" stroke-width="1.5" />
+                <path d="M185 104 Q193 112 185 120" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              </g>
+
+              <g class="origin-[55px_145px] animate-wiggle-hand" style="animation-delay: 0.4s;">
+                <rect x="40" y="122" width="26" height="28" rx="10" fill="#ffedd5" stroke="#38bdf8" stroke-width="2" />
+                <rect x="42" y="103" width="6" height="22" rx="3" fill="#ffedd5" />
+                <rect x="49" y="99" width="6" height="25" rx="3" fill="#ffedd5" />
+                <rect x="56" y="101" width="6" height="23" rx="3" fill="#ffedd5" />
+                <path d="M33 104 Q25 112 33 120" stroke="#ffd166" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Botões para o Mascote Sinalizar Frases -->
+          <div class="grid grid-cols-2 gap-2 mt-2">
+            <button type="button" onclick="trocarFalaMascote('🤟 Sinal de TE ADORO em Libras! Tamo junto, João Augusto!')" class="px-3 py-2 rounded-xl bg-blue-700/80 hover:bg-blue-600 text-xs font-bold text-white transition">
+              🤟 Te Adoro, Primo
+            </button>
+            <button type="button" onclick="trocarFalaMascote('🙌 Mãos girando no ar = PARABÉNS pelos 11 anos em Libras!')" class="px-3 py-2 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-400/40 text-xs font-bold text-cyan-200 transition">
+              🙌 Parabéns!
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 1: MINI DICIONÁRIO VISUAL DE LIBRAS DE JOSÉ MIGUEL PARA JOÃO AUGUSTO -->
+  <section id="libras-guia" class="py-12 px-4 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="px-3.5 py-1 rounded-full bg-[#0B1D3F] border border-cyan-400/40 text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
+        Libras • De José Miguel para João Augusto
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+        Sinais de Aniversário em <span class="text-cyan-300">Libras</span> 🤟
+      </h2>
+      <p class="text-slate-200 text-sm sm:text-base mt-2">
+        Toque em cada cartão para ver como José Miguel sinaliza com as mãos para comemorar seus 11 anos!
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Card Libras 1: PARABÉNS -->
+      <div onclick="ativarCardLibras(this, '🙌 Parabéns em Libras: levante as duas mãos abertas e gire os punhos com alegria para o João Augusto!')" class="cursor-pointer glass-blue rounded-3xl p-5 hover:-translate-y-1.5 transition duration-300 border-cyan-400/35 group">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition">
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <path d="M18 42 V22 a3 3 0 0 1 6 0 v12 M24 34 V18 a3 3 0 0 1 6 0 v16 M30 34 V20 a3 3 0 0 1 6 0 v16 M36 36 V24 a3 3 0 0 1 6 0 v18 c0 8-6 12-13 12 h-4 c-5 0-9-4-9-9 v-5" fill="#fff" stroke="#0a1f44" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 16 Q8 22 12 28" stroke="#facc15" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M48 16 Q52 22 48 28" stroke="#facc15" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">Parabéns!</h3>
+        <p class="text-xs text-cyan-300 font-semibold mt-0.5">Aplauso visual no ar</p>
+        <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+          Mãos abertas para cima girando os punhos bem rápido, mostrando muita felicidade!
+        </p>
+      </div>
+
+      <!-- Card Libras 2: 11 ANOS -->
+      <div onclick="ativarCardLibras(this, '☝️☝️ Número 11 em Libras: levante os dois dedos indicadores lado a lado celebrando os 11 anos de João Augusto!')" class="cursor-pointer glass-blue rounded-3xl p-5 hover:-translate-y-1.5 transition duration-300 border-amber-400/35 group">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition">
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <rect x="18" y="14" width="8" height="26" rx="4" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="14" y="34" width="16" height="16" rx="6" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="38" y="14" width="8" height="26" rx="4" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="34" y="34" width="16" height="16" rx="6" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-goldparty">11 Anos</h3>
+        <p class="text-xs text-amber-200 font-semibold mt-0.5">Número 1 + 1 em Libras</p>
+        <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+          Dois indicadores apontando para cima mostrando que João Augusto chegou aos 11 anos!
+        </p>
+      </div>
+
+      <!-- Card Libras 3: PRIMO E AMIGO -->
+      <div onclick="ativarCardLibras(this, '🤝 Primo & Amigo em Libras: mãos unidas mostrando a parceria de José Miguel e João Augusto!')" class="cursor-pointer glass-blue rounded-3xl p-5 hover:-translate-y-1.5 transition duration-300 border-blue-400/35 group">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-700 flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition">
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <path d="M16 34 C16 24, 30 24, 30 34 L30 42 C30 48, 16 48, 16 42 Z" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <path d="M34 26 C34 16, 48 16, 48 26 L48 34 C48 40, 34 40, 34 34 Z" fill="#93c5fd" stroke="#0a1f44" stroke-width="2"/>
+            <path d="M24 32 L40 32" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">Primo &amp; Amigo</h3>
+        <p class="text-xs text-cyan-300 font-semibold mt-0.5">José Miguel &amp; João Augusto</p>
+        <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+          Mãos conectadas que representam nossa amizade, risadas e parceria de sempre!
+        </p>
+      </div>
+
+      <!-- Card Libras 4: CARINHO (ILY) -->
+      <div onclick="ativarCardLibras(this, '🤟 Sinal de Carinho (ILY): polegar, indicador e mindinho levantados juntos!')" class="cursor-pointer glass-blue rounded-3xl p-5 hover:-translate-y-1.5 transition duration-300 border-cyan-400/35 group">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-700 flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition">
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <rect x="22" y="30" width="22" height="22" rx="8" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="12" y="34" width="13" height="7" rx="3.5" transform="rotate(-25 12 34)" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="23" y="13" width="6.5" height="20" rx="3.2" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="38" y="15" width="6" height="18" rx="3" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="30" y="26" width="8" height="9" rx="3" fill="#dbeafe" stroke="#0a1f44" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">Carinho (🤟)</h3>
+        <p class="text-xs text-cyan-300 font-semibold mt-0.5">Sinal especial em Libras</p>
+        <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+          Polegar, indicador e mindinho levantados: o sinal mais especial de carinho de primo!
+        </p>
+      </div>
+    </div>
+
+    <!-- Banner dinâmico de feedback quando clica nos sinais -->
+    <div id="libras-feedback-banner" class="mt-5 glass-blue rounded-2xl px-5 py-3.5 text-center text-sm sm:text-base text-cyan-200 font-semibold border-cyan-400/45">
+      💡 Dica: Toque em qualquer cartão acima para ver o significado do sinal em Libras!
+    </div>
+  </section>
+
+  <!-- SEÇÃO 2: AS 3 FOTOS DESCENDO COM ROLAGEM SUAVE & TEXTOS DE PRIMO PARA PRIMO -->
+  <section id="momentos-verticais" class="py-14 px-4 max-w-5xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="px-3.5 py-1 rounded-full bg-[#0B1D3F] border border-blue-400/40 text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
+        Nossa História • De José Miguel para João Augusto
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+        3 Momentos Que Mostram Como Você É <span class="text-goldparty">Incrível</span> ⭐
+      </h2>
+      <p class="text-slate-200 text-sm sm:text-base mt-2">
+        Role para baixo e veja cada lembrança aparecer com uma mensagem especial feita pra você!
+      </p>
+    </div>
+
+    <div class="space-y-12 sm:space-y-16 relative">
+      <div class="hidden md:block absolute left-1/2 top-6 bottom-6 w-1 bg-gradient-to-b from-cyan-400 via-blue-500 to-goldparty -translate-x-1/2 rounded-full opacity-50"></div>
+
+      <!-- FOTO VERTICAL 1 -->
+      <article class="reveal-card grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative">
+        <div class="md:col-span-6">
+          <div class="glass-blue p-3 rounded-3xl shadow-2xl transform md:-rotate-1 hover:rotate-0 transition duration-500">
+            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-royal-900">
+              <img
+                src="https://i.ibb.co/JF51qPZS/IMG-20261202-WA0032.jpg"
+                alt="João Augusto comemorando 11 anos"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/0A1F44/ffffff?text=Parab%C3%A9ns+Jo%C3%A3o+Augusto+%F0%9F%8E%82';"
+                class="w-full h-full object-cover hover:scale-105 transition duration-700 cursor-pointer"
+                onclick="abrirModalFoto(this.src, '#ParabénsJoãoAugusto 🎂🎉')"
+              />
+              <span class="absolute top-3 left-3 px-3.5 py-1.5 rounded-full bg-[#040B1A]/90 border border-cyan-400/40 backdrop-blur text-cyan-300 text-xs font-bold shadow">
+                #ParabénsJoãoAugusto 🎂🎉
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 md:pl-6">
+          <div class="glass-blue rounded-3xl p-6 sm:p-7 border-l-4 border-l-cyan-400">
+            <div class="flex items-center gap-2 text-cyan-300 font-display font-bold text-sm mb-2">
+              <span>🤟</span>
+              <span>SINAL DE ORGULHO E ALEGRIA</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+              11 Anos de Muita Energia e Sorrisos!
+            </h3>
+            <p class="text-slate-100 text-sm sm:text-base leading-relaxed">
+              Ver você crescendo e completando <strong class="text-goldparty">11 anos</strong>, João Augusto, é motivo de muita festa! Você tem um coração gigante, um jeito único e sempre deixa todo mundo ao redor mais feliz.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- FOTO VERTICAL 2 -->
+      <article class="reveal-card grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative">
+        <div class="md:col-span-6 md:order-2">
+          <div class="glass-blue p-3 rounded-3xl shadow-2xl transform md:rotate-1 hover:rotate-0 transition duration-500">
+            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-royal-900">
+              <img
+                src="https://i.ibb.co/6JH7rm3K/IMG-20261202-WA0033.jpg"
+                alt="João Augusto e José Miguel sorrindo juntos"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/133B82/ffffff?text=Dupla+Imbat%C3%ADvel+%F0%9F%92%99';"
+                class="w-full h-full object-cover hover:scale-105 transition duration-700 cursor-pointer"
+                onclick="abrirModalFoto(this.src, '#DuplaImbatível 🎉🥳')"
+              />
+              <span class="absolute top-3 left-3 px-3.5 py-1.5 rounded-full bg-[#040B1A]/90 border border-amber-400/40 backdrop-blur text-goldparty text-xs font-bold shadow">
+                #DuplaImbatível 🎉🥳
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 md:order-1 md:pr-6">
+          <div class="glass-blue rounded-3xl p-6 sm:p-7 border-l-4 border-l-goldparty">
+            <div class="flex items-center gap-2 text-goldparty font-display font-bold text-sm mb-2">
+              <span>🙌</span>
+              <span>CONEXÃO DE PRIMOS</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+              Nossa Amizade Fala Mais Alto!
+            </h3>
+            <p class="text-slate-100 text-sm sm:text-base leading-relaxed">
+              Quando a gente está junto, a diversão é garantida! Entre risadas, brincadeiras e sinais em Libras, a gente se entende no olhar. Obrigado por ser esse primo tão parceiro, João Augusto — assinado, <strong class="text-cyan-300">José Miguel</strong>!
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- FOTO VERTICAL 3 -->
+      <article class="reveal-card grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative">
+        <div class="md:col-span-6">
+          <div class="glass-blue p-3 rounded-3xl shadow-2xl transform md:-rotate-1 hover:rotate-0 transition duration-500">
+            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-royal-900">
+              <img
+                src="https://i.ibb.co/5WdvSDbw/IMG-20261202-WA0039.jpg"
+                alt="João Augusto com espírito de aventureiro"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/0A1F44/ffffff?text=Esp%C3%ADrito+de+Aventureiro+%F0%9F%8F%86';"
+                class="w-full h-full object-cover hover:scale-105 transition duration-700 cursor-pointer"
+                onclick="abrirModalFoto(this.src, '#EspíritoDeAventureiro 🏆🎈')"
+              />
+              <span class="absolute top-3 left-3 px-3.5 py-1.5 rounded-full bg-[#040B1A]/90 border border-cyan-400/40 backdrop-blur text-cyan-300 text-xs font-bold shadow">
+                #EspíritoDeAventureiro 🏆🎈
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 md:pl-6">
+          <div class="glass-blue rounded-3xl p-6 sm:p-7 border-l-4 border-l-blue-400">
+            <div class="flex items-center gap-2 text-cyan-300 font-display font-bold text-sm mb-2">
+              <span>🏆</span>
+              <span>ESPÍRITO DE AVENTUREIRO</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+              Um Ano Cheio de Conquistas e Grandes Aventuras!
+            </h3>
+            <p class="text-slate-100 text-sm sm:text-base leading-relaxed">
+              Desejo que seus <strong class="text-goldparty">11 anos</strong> venham com muita saúde, aventuras incríveis e conquistas gigantes! Conte comigo em todos os momentos, primo!
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 3: GALERIA HORIZONTAL DESLIZANDO DA ESQUERDA PARA A DIREITA -->
+  <section id="galeria-desfile" class="py-14 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="px-3.5 py-1 rounded-full bg-[#0B1D3F] border border-amber-400/40 text-goldparty text-xs font-extrabold uppercase tracking-wider">
+          Desfile de Memórias • Galeria dos Primos
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Nossa Galeria em Movimento ➡️
+        </h2>
+        <p class="text-slate-200 text-sm sm:text-base mt-1">
+          Toque em qualquer foto para ampliar ou pause o movimento quando quiser!
+        </p>
+      </div>
+
+      <button type="button" id="btn-toggle-marquee" onclick="alternarEsteira()" class="self-start sm:self-auto px-4 py-2.5 rounded-xl glass-blue hover:bg-blue-900/80 text-xs sm:text-sm font-bold text-cyan-200 flex items-center gap-2 transition">
+        <span id="marquee-icon">⏸️</span>
+        <span id="marquee-text">Pausar Desfile</span>
+      </button>
+    </div>
+
+    <!-- Esteira Infinita Deslizando da Esquerda para a Direita (LTR) -->
+    <div class="marquee-wrapper relative w-full py-4">
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-[#040B1A] to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-[#040B1A] to-transparent z-10"></div>
+
+      <div id="marquee-track" class="marquee-track flex w-max gap-5 animate-marquee-ltr">
+        <!-- Preenchido via JS com as 7 fotos -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 4: BOLO DE ANIVERSÁRIO INTERATIVO PARA JOÃO AUGUSTO -->
+  <section id="bolo-interativo" class="py-14 px-4 max-w-4xl mx-auto">
+    <div class="glass-blue rounded-[2rem] p-6 sm:p-10 text-center relative overflow-hidden border-2 border-cyan-400/45">
+      <span class="px-4 py-1.5 rounded-full bg-[#040B1A] border border-amber-400/40 text-goldparty text-xs font-extrabold uppercase tracking-wider">
+        Hora do Pedido de João Augusto! ✨
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-3">
+        Faça um Pedido e Apague a Velinha de <span class="text-cyan-300">11 Anos</span>!
+      </h2>
+      <p id="cake-instruction" class="text-slate-200 text-sm sm:text-base mt-2 max-w-xl mx-auto">
+        Toque no botão abaixo (ou clique direto na chama da vela) para assoprar e comemorar com José Miguel!
+      </p>
+
+      <!-- Ilustração SVG Interativa do Bolo Azul de 11 Anos -->
+      <div class="my-8 flex justify-center">
+        <div onclick="apagarVela()" class="cursor-pointer group relative w-64 sm:w-72 select-none" title="Clique para apagar a vela!">
+          <svg viewBox="0 0 280 250" class="w-full h-auto drop-shadow-2xl">
+            <ellipse cx="140" cy="222" rx="118" ry="16" fill="#ffd166" />
+            <ellipse cx="140" cy="219" rx="108" ry="12" fill="#fde68a" />
+
+            <rect x="48" y="152" width="184" height="65" rx="18" fill="#1d4ed8" />
+            <rect x="48" y="152" width="184" height="18" rx="9" fill="#38bdf8" />
+            <circle cx="76" cy="188" r="5" fill="#ffd166" />
+            <circle cx="110" cy="195" r="5" fill="#7dd3fc" />
+            <circle cx="140" cy="185" r="5" fill="#ffffff" />
+            <circle cx="172" cy="195" r="5" fill="#ffd166" />
+            <circle cx="204" cy="188" r="5" fill="#7dd3fc" />
+
+            <rect x="74" y="102" width="132" height="54" rx="15" fill="#0284c7" />
+            <path d="M74 114 Q86 132 98 116 Q110 134 122 116 Q134 132 146 116 Q158 134 170 116 Q182 132 194 116 Q202 125 206 114 L206 104 Q206 98 196 98 L84 98 Q74 98 74 104 Z" fill="#e0f2fe" />
+
+            <rect x="118" y="124" width="44" height="24" rx="8" fill="#0f172a" stroke="#ffd166" stroke-width="2" />
+            <text x="140" y="141" text-anchor="middle" fill="#ffd166" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">11</text>
+
+            <rect x="133" y="54" width="14" height="44" rx="5" fill="#ffffff" stroke="#38bdf8" stroke-width="2" />
+            <path d="M133 65 L147 72 M133 77 L147 84 M133 89 L147 96" stroke="#2563eb" stroke-width="3.5" />
+
+            <line x1="140" y1="54" x2="140" y2="46" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+
+            <g id="candle-flame-group" class="candle-flame">
+              <ellipse cx="140" cy="31" rx="14" ry="20" fill="#f59e0b" opacity="0.35" />
+              <path d="M140 12 C151 26, 151 42, 140 46 C129 42, 129 26, 140 12 Z" fill="#fbbf24" />
+              <path d="M140 21 C146 30, 146 40, 140 43 C134 40, 134 30, 140 21 Z" fill="#fef08a" />
+            </g>
+
+            <g id="candle-smoke-group" class="hidden">
+              <circle cx="140" cy="38" r="5" fill="#cbd5e1" class="smoke-puff" />
+              <circle cx="135" cy="28" r="7" fill="#e2e8f0" class="smoke-puff" style="animation-delay: 0.2s;" />
+              <circle cx="145" cy="20" r="8" fill="#f8fafc" class="smoke-puff" style="animation-delay: 0.4s;" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Controles do Bolo -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button type="button" id="btn-blow-candle" onclick="apagarVela()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-royal-950 font-display font-bold text-base shadow-lg hover:scale-105 active:scale-95 transition flex items-center gap-2">
+          <span>🌬️</span>
+          <span>Assoprar Velinha!</span>
+        </button>
+
+        <button type="button" id="btn-relight-candle" onclick="acenderVela()" class="hidden px-5 py-3.5 rounded-2xl glass-blue hover:bg-blue-700/60 text-cyan-200 font-display font-bold text-sm transition flex items-center gap-2">
+          <span>🔥</span>
+          <span>Acender de Novo</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="py-10 px-4 text-center border-t border-blue-500/25 mt-10 bg-[#040B1A]">
+    <div class="max-w-xl mx-auto space-y-2">
+      <div class="text-3xl animate-wiggle-hand inline-block">🤟🎂💙</div>
+      <p class="font-display text-lg font-bold text-white">
+        Feliz 11 Anos, João Augusto!
+      </p>
+      <p class="text-xs sm:text-sm text-slate-300">
+        Homenagem feita com carinho pelo seu primo José Miguel em Libras &amp; Azul.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE AMPLIAÇÃO DE FOTO -->
+  <div id="photo-modal" onclick="fecharModalFoto()" class="fixed inset-0 z-50 hidden bg-royal-950/90 backdrop-blur-md p-4 flex items-center justify-center">
+    <div onclick="event.stopPropagation()" class="glass-blue rounded-3xl p-3 sm:p-4 max-w-2xl w-full relative">
+      <button type="button" onclick="fecharModalFoto()" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-goldparty text-royal-950 font-bold text-lg shadow-xl flex items-center justify-center hover:scale-110 transition">
+        ✕
+      </button>
+      <img id="modal-img" src="" alt="Foto ampliada" class="w-full max-h-[75vh] object-contain rounded-2xl bg-royal-900" />
+      <p id="modal-caption" class="font-display text-center text-white text-base sm:text-lg font-bold mt-3"></p>
+    </div>
+  </div>
+
+  <!-- SCRIPT PRINCIPAL DA HOMENAGEM -->
+  <script>
+    // 1. DADOS DAS 7 FOTOS DO CARROSSEL HORIZONTAL (ESQUERDA -> DIREITA)
+    const fotosCarrossel = [
+      {
+        url: "https://i.ibb.co/HD7NZfwQ/IMG-20261202-WA0035.jpg",
+        legenda: "#11AnosDeAlegria 🎈🎊",
+        sinal: "🎂"
+      },
+      {
+        url: "https://i.ibb.co/NnxNFjgs/IMG-20261202-WA0034.jpg",
+        legenda: "#ConexãoDePrimos 🙌💙",
+        sinal: "🤟"
+      },
+      {
+        url: "https://i.ibb.co/VWFgV43S/IMG-20261202-WA0037.jpg",
+        legenda: "#RisadasEHistórias 😄🎉",
+        sinal: "🙌"
+      },
+      {
+        url: "https://i.ibb.co/7tn3d5vy/IMG-20261202-WA0036.jpg",
+        legenda: "#SinaisQueUnem 🤟✨",
+        sinal: "🤝"
+      },
+      {
+        url: "https://i.ibb.co/5WdvSDbw/IMG-20261202-WA0039.jpg",
+        legenda: "#MomentosEspeciais 🌟🎂",
+        sinal: "🤟"
+      },
+      {
+        url: "https://i.ibb.co/VWdtWgMR/IMG-20261202-WA0038.jpg",
+        legenda: "#FestaDoPrimo 🥳🎁",
+        sinal: "👏"
+      },
+      {
+        url: "https://i.ibb.co/SDk7qWTf/IMG-20261202-WA0040.jpg",
+        legenda: "#ParabénsJoão 🎊🏆",
+        sinal: "☝️☝️"
+      }
+    ];
+
+    function montarCarrosselHorizontal() {
+      const track = document.getElementById("marquee-track");
+      if (!track) return;
+
+      const listaDuplicada = [...fotosCarrossel, ...fotosCarrossel];
+      track.innerHTML = listaDuplicada.map((item) => `
+        <div
+          onclick="abrirModalFoto('${item.url}', '${item.legenda}')"
+          class="cursor-pointer group relative w-64 sm:w-72 shrink-0 glass-blue rounded-3xl p-2.5 border border-cyan-400/35 hover:border-goldparty transition duration-300 hover:-translate-y-1"
+        >
+          <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-royal-900">
+            <img
+              src="${item.url}"
+              alt="${item.legenda}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x750/0A1F44/ffffff?text=Feliz+11+Anos+%F0%9F%8E%82';"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <span class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-[#040B1A]/90 border border-cyan-400/35 backdrop-blur flex items-center justify-center text-base shadow">
+              ${item.sinal}
+            </span>
+          </div>
+          <div class="pt-2.5 pb-1 px-2 flex items-center justify-between">
+            <span class="font-display font-bold text-sm text-white">${item.legenda}</span>
+            <span class="text-xs text-cyan-300 font-semibold">Ver 🔍</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 2. SISTEMA DE CONFETES ANIMADOS (CANVAS RESPONSIVO)
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particulas = [];
+    const coresFesta = ["#38bdf8", "#2563eb", "#ffd166", "#ffffff", "#00d2ff", "#60a5fa"];
+
+    function redimensionarCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", redimensionarCanvas);
+    redimensionarCanvas();
+
+    function dispararConfetes(quantidade = 80) {
+      for (let i = 0; i < quantidade; i++) {
+        particulas.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 7,
+          h: 10 + Math.random() * 8,
+          color: coresFesta[Math.floor(Math.random() * coresFesta.length)],
+          vx: -2.2 + Math.random() * 4.4,
+          vy: 2.5 + Math.random() * 4.2,
+          rot: Math.random() * 360,
+          vrot: -6 + Math.random() * 12
+        });
+      }
+    }
+
+    function animarConfetes() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particulas.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      particulas = particulas.filter((p) => p.y < canvas.height + 40);
+      requestAnimationFrame(animarConfetes);
+    }
+
+    // 3. ENTRADA NA HOMENAGEM ("SOU O JOSÉ MIGUEL" / "SOU O JOÃO AUGUSTO")
+    function entrarNaHomenagem(quem) {
+      const sub = document.getElementById("header-welcome-sub");
+      const balao = document.getElementById("mascot-speech");
+
+      if (quem === "jose") {
+        if (sub) sub.textContent = "Olá, José Miguel! Homenagem pronta para João Augusto 🤟";
+        if (balao) {
+          balao.innerHTML = `"🤟 E aí, José Miguel! Sua homenagem em Libras para os 11 anos de João Augusto está no ar!"<div class="w-3.5 h-3.5 bg-[#040B1A] border-r border-b border-cyan-400/50 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>`;
+        }
+      } else {
+        if (sub) sub.textContent = "Feliz 11 Anos, João Augusto! Feita por José Miguel 🎂";
+        if (balao) {
+          balao.innerHTML = `"🎂 Feliz 11 Anos, João Augusto! O primo José Miguel preparou tudo isso pra você!"<div class="w-3.5 h-3.5 bg-[#040B1A] border-r border-b border-cyan-400/50 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>`;
+        }
+      }
+
+      document.getElementById("entry-gate-modal").classList.add("hidden");
+      dispararConfetes(90);
+    }
+
+    // 4. INTERAÇÕES DE LIBRAS, BOLO E GALERIA
+    function trocarFalaMascote(texto) {
+      const balao = document.getElementById("mascot-speech");
+      if (balao) {
+        balao.innerHTML = `"${texto}"<div class="w-3.5 h-3.5 bg-[#040B1A] border-r border-b border-cyan-400/50 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>`;
+      }
+      dispararConfetes(35);
+    }
+
+    function ativarCardLibras(el, mensagem) {
+      const banner = document.getElementById("libras-feedback-banner");
+      if (banner) {
+        banner.textContent = mensagem;
+        banner.classList.add("bg-blue-600/50");
+        setTimeout(() => banner.classList.remove("bg-blue-600/50"), 500);
+      }
+      dispararConfetes(25);
+    }
+
+    let esteiraPausada = false;
+    function alternarEsteira() {
+      const track = document.getElementById("marquee-track");
+      const icon = document.getElementById("marquee-icon");
+      const text = document.getElementById("marquee-text");
+      esteiraPausada = !esteiraPausada;
+      if (esteiraPausada) {
+        track.classList.add("paused");
+        icon.textContent = "▶️";
+        text.textContent = "Continuar Desfile";
+      } else {
+        track.classList.remove("paused");
+        icon.textContent = "⏸️";
+        text.textContent = "Pausar Desfile";
+      }
+    }
+
+    function abrirModalFoto(src, legenda) {
+      const modal = document.getElementById("photo-modal");
+      document.getElementById("modal-img").src = src;
+      document.getElementById("modal-caption").textContent = legenda;
+      modal.classList.remove("hidden");
+    }
+
+    function fecharModalFoto() {
+      document.getElementById("photo-modal").classList.add("hidden");
+    }
+
+    function apagarVela() {
+      const flame = document.getElementById("candle-flame-group");
+      const smoke = document.getElementById("candle-smoke-group");
+      const instruction = document.getElementById("cake-instruction");
+      const btnBlow = document.getElementById("btn-blow-candle");
+      const btnRelight = document.getElementById("btn-relight-candle");
+
+      if (!flame.classList.contains("hidden")) {
+        flame.classList.add("hidden");
+        smoke.classList.remove("hidden");
+        instruction.innerHTML = "🎉 <strong class='text-goldparty'>UHUUUL! Pedido feito!</strong> Feliz 11 Anos, João Augusto! 🤟🎂";
+        btnBlow.classList.add("hidden");
+        btnRelight.classList.remove("hidden");
+        dispararConfetes(140);
+      }
+    }
+
+    function acenderVela() {
+      document.getElementById("candle-flame-group").classList.remove("hidden");
+      document.getElementById("candle-smoke-group").classList.add("hidden");
+      document.getElementById("cake-instruction").textContent = "Toque no botão abaixo (ou clique direto na chama da vela) para assoprar e comemorar com José Miguel!";
+      document.getElementById("btn-blow-candle").classList.remove("hidden");
+      document.getElementById("btn-relight-candle").classList.add("hidden");
+    }
+
+    function iniciarAnimacaoRolagem() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { threshold: 0.16 }
+      );
+      document.querySelectorAll(".reveal-card").forEach((card) => observer.observe(card));
+    }
+
+    // 5. INICIALIZAÇÃO AO CARREGAR A PÁGINA
+    window.addEventListener("load", () => {
+      montarCarrosselHorizontal();
+      iniciarAnimacaoRolagem();
+      animarConfetes();
+      dispararConfetes(75);
+    });
+  </script>
+</body>
+</html>
